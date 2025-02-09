@@ -1,6 +1,6 @@
 This page gives an overview of all interfaces in Advanced Atmosphere Tools: Redux and what they do under the hood. This is intended for anyone who wants to add a custom module to Advanced Atmosphere Tools: Redux.
 
-## General Notes:
+## General Notes
 
 All interfaces fall into one of four categories:
 - Base
