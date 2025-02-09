@@ -57,7 +57,7 @@ If no `Base Pressure` module has been added to the data storage, the body's `pre
 KSP uses a system for temperature where a Base temperature is modified using an Offset that is calculated based on four factors:
 - Latitude, all-time (LatitudeBias)
 - Latitude, based on time of day (LatitudeSunMult)
-- True Anomaly, with an additional modifier for latitude (AxialTemperatureSunBias & AxialTemperatureSunMult)
+- True Anomaly (AxialTemperatureSunBias & AxialTemperatureSunMult)
 - Eccentricity (EccentricityBias)
 The four values returned from those factors are summed together to get the temperature Offset. The Offset is then multiplied by a value based on the altitude.
 
