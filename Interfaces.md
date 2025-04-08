@@ -17,6 +17,14 @@ Base, Fractional Modifiers, and Flat Modifiers all interact with each other to r
 Final Value = (Base * (1 + sum of Fractional Modifiers)) + (sum of Flat Modifiers)
 ```
 
+On top of that, all interfaces inherit from an `IBaseAtmosphereData` Interface, which enforces having an `Initialize()` function in each object, though you may leave this function empty if you do not need to use it.
+```cs
+public interface IBaseAtmosphereData
+{
+    void Initialize();
+}
+```
+
 ## Wind
 ```cs
 public interface IWindProvider
@@ -146,15 +154,17 @@ You may want to use modules implementing one or both of these interfaces if the 
 
 ## Other
 ```cs
-public interface IUnsafeAtmosphereIndicator
-{
-    string UnsafeAtmosphereMessage { get; }
-    bool IsAtmosphereUnsafe(double longitude, double latitude, double altitude, double time, double trueAnomaly, double eccentricity);
-}
+public interface IUnsafeAtmosphereIndicator : IBaseAtmosphereData
+    {
+        string UnsafeAtmosphereMessage { get; }
+        void IsAtmosphereUnsafe(double longitude, double latitude, double altitude, double time, double trueAnomaly, double eccentricity, out bool unsafeToBreathe, out bool willDie);
+    }
 ```
-This interface returns a boolean value which, if it returns `true`, will override an atmosphere's breathability (assuming it has oxygen).
+This interface returns a pair of boolean values which that can override an atmosphere's breathability (assuming it has oxygen). 
+- the first, `unsafeToBreathe`, prevents the kerbal from removing their helmet, but the atmosphere wont kill them if they have already their helmet off. This is meant to provide a safety margin.
+- the second, `willDie`, means the kerbal will die if they have their helmet off. setting this to "true" also prevents the kerbal from removing their helmet if they have it on.
 
-The `UnsafeAtmosphereMessage` property can contain a message that gets displayed if the "unsafe atmosphere" check returns true.
+The `UnsafeAtmosphereMessage` property can contain a message that gets displayed if either of the unsafe atmosphere checks returns true.
 
 You may want to use a module implementing this interface if you want parts of your atmosphere or your entire atmosphere to not be breathable for kerbals even if the atmosphere contains oxygen.
 
