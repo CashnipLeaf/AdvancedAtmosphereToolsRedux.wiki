@@ -34,6 +34,8 @@ namespace Example
             //implementation left blank for this example
         }
 
+        public void Initialize() {} //required function, unused here.
+
         public double GetFractionalPressureModifier(double lon, double lat, double alt, double time, double trueAnomaly, double eccentricity)
         {
             //implementation left blank for this example
