@@ -55,5 +55,5 @@ Note: All `Add` and `Set` functions will accept either the name of the body (`st
 
 ### Parsing Configs
 
-All of the modules I have written utilize the Kopernicus Parser to parse data and add the modules to Advanced Atmosphere Tools: Redux's data storage system. I highly recommend using this if you do not want to maintain your own config parser, though you may decide that something of that nature works better for you. 
+All of the modules I have written utilize the Kopernicus Parser to parse data and add the modules to Advanced Atmosphere Tools: Redux's data storage system. I highly recommend using this if you do not want to maintain your own config parser, though depending on what you are planning to do, you may decide that using your own config parser (or perhaps none at all) may be better for you.
 
