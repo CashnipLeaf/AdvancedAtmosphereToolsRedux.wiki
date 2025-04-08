@@ -8,7 +8,7 @@ All interfaces fall into one of four categories:
 - Flat Modifier
 - Standalone
 
-Base and Flat Modifiers must return a value of a specific unit. Fractional Modifiers are unitless, as they modify the Base value by a given fraction. (for instance, a returned fractional modifier of -0.1 would result in a 0.9 multiplier to the Base value)
+Base and Flat Modifiers must return a value of a specific unit. Fractional Modifiers are unitless, as they modify the Base value by a given fraction. (for instance, a returned fractional modifier of -0.1 would result in a 0.9 multiplier to the Base value). Standalone objects return a different value.
 
 A body can only have one module implementing a given `Base` or `Standalone` interface, while it can have several modules of a given `Fractional Modifier` or `Flat Modifier` interface. 
 
